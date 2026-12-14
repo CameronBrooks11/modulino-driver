@@ -21,6 +21,10 @@ updates:
       interval: weekly
     commit-message:
       prefix: build
+    # defmt 1.2 needs rustc 1.81 and the MSRV is 1.75; see #98.
+    ignore:
+      - dependency-name: defmt
+        versions: [">=1.2.0"]
     groups:
       cargo:
         patterns: ["*"]
